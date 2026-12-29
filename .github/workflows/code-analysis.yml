@@ -4,10 +4,7 @@ on:
   push:
     branches:
       - "**"
-    paths: &codeql-paths
-      # GitHub Actions
-      - ".github/workflows/**"
-      - ".github/actions/**"
+    paths:
       # Python
       - "**/*.py"
       - "**/pyproject.toml"
@@ -20,7 +17,16 @@ on:
   pull_request:
     branches:
       - "master"
-    paths: *codeql-paths
+    paths:
+      # Python
+      - "**/*.py"
+      - "**/pyproject.toml"
+      - "**/setup.cfg"
+      - "**/setup.py"
+      - "**/requirements*.txt"
+      - "**/poetry.lock"
+      - "**/Pipfile"
+      - "**/Pipfile.lock"
   schedule:
     - cron: "4 3 * * 1"
   workflow_dispatch:
@@ -39,7 +45,7 @@ jobs:
     name: Code Analysis
     uses: the-lupaxa-project/workflows/.github/workflows/reusable-code-analysis.yml@master
     with:
-      languages: "actions,python"
+      languages: "python"
     secrets:
       SLACK_CODEQL_WEBHOOK_URL: ${{ secrets.SLACK_CODEQL_WEBHOOK_URL }}
 
